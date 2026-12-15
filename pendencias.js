@@ -43,7 +43,7 @@
     var itens = []; try { itens = await coletar(); } catch (e) { box.innerHTML = '<h3>Pendências</h3><p class="rod">Não foi possível carregar agora.</p>'; return; }
     var ult = ls('upa_ult_backup'), dB = ult ? dias(ult) : null, avisoB = dB === null ? 'Backup nunca baixado.' : 'Último backup há ' + dB + ' dia(s).';
     box.innerHTML = '<h3>🔔 Pendências</h3>' + (itens.length ? '<div class="pl">' + itens.map(function (i) { return '<button type="button" class="pi ' + i.c + '" data-go="' + i.tab + '"><b>' + i.n + '</b><span>' + esc(i.t) + '</span></button>'; }).join('') + '</div>' : '<p class="ok">✔ Nada pendente agora.</p>') +
-      '<div class="rod"><button type="button" id="bBackup">⇩ Baixar backup dos dados</button><span' + (dB === null || dB > 7 ? ' style="color:#a51e30;font-weight:600"' : '') + '>' + avisoB + ' Recomendado: 1 vez por semana. (Não inclui fotos e arquivos anexados.)</span></div>';
+      '<div class="rod"><button type="button" id="bBackup">⇩ Baixar backup dos dados</button><span' + (dB === null || dB > 7 ? ' style="color:#a51e30;font-weight:600"' : '') + '>' + (window.__bkMsg ? '<b style="color:#17652d">✔ ' + window.__bkMsg + '</b> ' : '') + avisoB + ' Recomendado: 1 vez por semana. (Não inclui fotos e arquivos anexados.)</span></div>';
     box.querySelectorAll('[data-go]').forEach(function (b) { b.onclick = function () { window.goTab(b.dataset.go); }; });
     document.getElementById('bBackup').onclick = backup;
   }
@@ -57,10 +57,11 @@
       for (var i = 0; i < extra.length; i++) { try { out.tabelas[extra[i][0]] = await tudo(extra[i][0], extra[i][1]); } catch (e) { out.tabelas[extra[i][0]] = { erro: String(e.message || e) }; } }
       var blob = new Blob([JSON.stringify(out)], { type: 'application/json' }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = 'backup_gestao_upa_' + hoje() + '.json'; document.body.appendChild(a); a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); ls('upa_ult_backup', new Date().toISOString());
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500); ls('upa_ult_backup', new Date().toISOString()); window.__bkMsg = 'Backup baixado às ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) + '. Guarde o arquivo em local protegido.';
     } catch (e) { alert('Não foi possível gerar o backup: ' + (e.message || e)); }
     atualizar();
   }
   var g0 = window.goTab; if (g0) window.goTab = function (t) { g0(t); if (t === 'home') setTimeout(atualizar, 80); };
+  window.addEventListener('storage', function (e) { if (e.key === 'upa_ult_backup') atualizar(); });
   if (window.UPA) UPA.ready().then(function (s) { if (!(s && s.user)) return; atualizar(); setInterval(atualizar, 60000); document.addEventListener('visibilitychange', function () { if (!document.hidden) atualizar(); }); });
 })();
