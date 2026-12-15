@@ -1,6 +1,6 @@
 'use strict';
 /* Treinamentos e capacitações locais: cadastro do curso, escolha dos participantes (colaboradores já cadastrados no EPI/funcionarios)
-   e presença assinada por QR do crachá (EPIUPA:<token>) ou reconhecimento facial (face-api, mesmos descritores do EPI).
+   e presença assinada por QR do crachá (EPIGIUS:<token>) ou reconhecimento facial (face-api, mesmos descritores do EPI).
    Coleções: treinamentos (curso + lista de participantes), treinamentos_pres (1 registro por participante: id tp-<curso>-<func>,
    evita conflito quando vários aparelhos assinam ao mesmo tempo). */
 const $ = id => document.getElementById(id);
@@ -10,7 +10,7 @@ const fd = d => { if (!d) return ''; const p = String(d).slice(0, 10).split('-')
 const hm = ts => new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 const semAc = t => String(t == null ? '' : t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
-const C_T = 'treinamentos', C_P = 'treinamentos_pres', QR_PREFIXO = 'EPIUPA:';
+const C_T = 'treinamentos', C_P = 'treinamentos_pres', QR_PREFIXO = 'EPIGIUS:';
 const MODEL_URL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/', LIMIAR = 0.5, MARGEM = 0.04;
 const TIPOS = ['Treinamento', 'Capacitação', 'Reunião educativa', 'Orientação / DDS', 'Simulado / exercício prático'];
 const durTxt = m => { m = +m || 0; const h = Math.floor(m / 60), r = m % 60; return (h ? h + 'h' : '') + (r ? (h ? String(r).padStart(2, '0') : r + 'min') : (h ? '' : '0min')); };
@@ -252,7 +252,7 @@ async function certificados(t) {
   <h1 style="font-size:30pt;margin:30mm 0 14mm;color:#123e70;letter-spacing:3px">CERTIFICADO</h1>
   <p style="font-size:14pt;line-height:1.8;text-align:justify;margin:0 8mm">Certificamos que <b>${esc(p.nome)}</b>${p.matricula ? ', matrícula ' + esc(p.matricula) : ''}${p.funcao ? ', ' + esc(p.funcao) : ''}, participou do ${esc(t.tipo.toLowerCase())} <b>“${esc(t.tema)}”</b>, realizado em ${fd(t.data)}, das ${esc(t.hora)} às ${fimTxt(t)}, com carga horária de <b>${durTxt(t.duracao)}</b>, ministrado por ${esc(t.instrutor)}${t.cargoInstrutor ? ' (' + esc(t.cargoInstrutor) + ')' : ''}.</p>
   ${t.conteudo ? `<p style="font-size:10.5pt;text-align:justify;margin:10mm 8mm 0"><b>Conteúdo:</b> ${esc(t.conteudo)}</p>` : ''}
-  <p style="margin-top:22mm;font-size:12pt">Rio de Janeiro, ${new Date(t.data + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+  <p style="margin-top:22mm;font-size:12pt">Cidade Exemplo, ${new Date(t.data + 'T12:00').toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
   <div class="assin" style="margin-top:30mm"><div>${esc(t.instrutor)}<br>Instrutor</div><div>Gabriela Coordenadora<br>Coordenador Administrativo · CNES 0000000</div></div>
   <p style="font-size:8pt;color:#555;margin-top:12mm">Presença registrada eletronicamente em ${new Date(assinou(t, p.id).ts).toLocaleString('pt-BR')} (${assinou(t, p.id).metodo === 'qr' ? 'QR do crachá' : 'reconhecimento facial'}).</p></div>`;
   const root = $('printRoot'); root.innerHTML = `<div class="doc">${L.map(pag).join('')}</div>`; root.classList.remove('hidden');

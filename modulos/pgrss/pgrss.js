@@ -50,7 +50,7 @@ async function loadAll() {
   D.pesEf = D.pesagens.concat(D.coletas.filter(c => c.data && !comPes.has(mesDe(c.data)) && grupoDeColeta(c.grupo)).map(c => { D.mesesPorColeta.add(mesDe(c.data)); return { id: 'c-' + c.id, data: c.data, setor: 'Geral / abrigo externo', [grupoDeColeta(c.grupo)]: num(c.kg), deColeta: true }; }));
   return D;
 }
-const planoPadrao = () => ({ id: PLANO_ID, unidade: 'Unidade Demonstração', tipo: 'Unidade de Pronto Atendimento (UPA 24 h)', endereco: 'Rua Exemplo, 100 - Centro - Cidade Exemplo/UF - CEP 00000-000', tel: '(00) 0000-0000', email: 'contato@gius.demo', horario: '24 horas, todos os dias', versao: '1' });
+const planoPadrao = () => ({ id: PLANO_ID, unidade: 'Unidade Demonstração', tipo: 'Unidade de Pronto Atendimento 24 h', endereco: 'Rua Exemplo, 100 - Centro - Cidade Exemplo/UF - CEP 00000-000', tel: '(00) 0000-0000', email: 'contato@gius.demo', horario: '24 horas, todos os dias', versao: '1' });
 const txt = (P, k) => (P && P.textos && P.textos[k] != null) ? P.textos[k] : PGRSS_DEF[k];
 
 /* ---------------- definição das telas de cadastro ---------------- */
@@ -79,7 +79,7 @@ const ENT = {
       { k: 'freq', l: 'Frequência da coleta interna', t: 'select', o: ['A cada turno', '3 vezes ao dia', '2 vezes ao dia', '1 vez ao dia', 'Sob demanda'] },
       { k: 'qtd', l: 'Estimativa de geração (kg/dia)', t: 'number' }],
     cols: [['Setor', r => `<b>${esc(r.nome)}</b>${r.resp ? '<br><small>' + esc(r.resp) + '</small>' : ''}`], ['Grupos', r => esc((r.grupos || []).join(', '))], ['Resíduos / acondicionamento', r => esc(r.exemplos) + (r.acond ? '<br><small>' + esc(r.acond) + '</small>' : '')], ['Coleta interna', r => esc(r.freq)], ['kg/dia', r => r.qtd ? kg(r.qtd) : '']],
-    extra: '<button type="button" class="secondary" data-act="seed">Carregar setores padrão da UPA</button>'
+    extra: '<button type="button" class="secondary" data-act="seed">Carregar setores padrão da unidade</button>'
   },
   empresas: {
     t: 'Empresas contratadas e licenças', anexos: 1,

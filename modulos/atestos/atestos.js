@@ -195,7 +195,7 @@ async function lancarCentral(doc, out) {
   const cid = uuid(), aid = uuid(), data = doc.dataServico || hoje();
   const call = {
     id: cid, opened: data, performed: data, company: emp.id, sector: 'Administração', asset: doc.servico.slice(0, 80), type: 'Outro', priority: 'Rotina', execution: 'Realizado',
-    attestation: 'Disponível na UPA', custodian: '', reference: doc.nf || ('Atesto ' + doc.codigo), due: '',
+    attestation: 'Disponível na unidade', custodian: '', reference: doc.nf || ('Atesto ' + doc.codigo), due: '',
     description: `Comprovante de serviço — ${doc.servico}${doc.competencia ? ' (competência ' + doc.competencia + ')' : ''}. Documento atestado eletronicamente por ${doc.signatario} em ${dataHora(new Date(doc.criadoEm))}. Cód. de verificação ${doc.codigo}.`,
     notes: [doc.nf ? 'NF/Doc: ' + doc.nf : '', doc.valor ? 'Valor: R$ ' + doc.valor : '', doc.obs].filter(Boolean).join(' · '), updated: new Date().toISOString(), origem: 'atestos:' + doc.id
   };

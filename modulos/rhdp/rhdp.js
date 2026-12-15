@@ -329,7 +329,7 @@ function parecerLocal() {
 /* Cabeçalhos: documentos do colaborador (orientação, advertência, avaliação) = Organização Demo + SUS;
    relatórios (evolução, desligamento) = logo da UPA. O SUS usa assets/logo-sus.png; sem o arquivo, mostra o texto "SUS". */
 const logoSus = () => `<img src="../../assets/logo-sus.png" alt="SUS" style="height:56px" onerror="this.outerHTML='<span style=&quot;font:800 22pt Arial,sans-serif;color:#0b5ea8;letter-spacing:2px&quot;>SUS</span>'">`;
-/* Cabeçalho de todos os documentos de RH: logos da UPA e do Organização Demo. */
+/* Cabeçalho de todos os documentos de RH: logos da unidade e do Organização Demo. */
 const logos = () => `<div class="logos"><img src="../../assets/logo-upa.png" alt="Unidade Demonstração" style="height:58px"><img src="../../assets/logo-gnosis.jpg" alt="Organização Demo" style="height:58px"></div>`;
 /* Rodapé: quem criou/editou o documento + GIUS. */
 const rodapeGius = r => {
